@@ -1,0 +1,16 @@
+{
+  "run": "yolo11n_box100_img1024_ep100",
+  "imgsz": 1024,
+  "box_px": 100,
+  "landmarks": [
+    "S",
+    "N",
+    "A",
+    "B"
+  ],
+  "trained_on": "ISBI 2015 (train 1–150)",
+  "test_MRE_mm": 1.372,
+  "test_SDR4_pct": 94.0,
+  "test_class_concordance": 0.85,
+  "ultralytics": "8.4.238"
+}

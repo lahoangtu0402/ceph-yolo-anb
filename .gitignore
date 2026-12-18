@@ -7,7 +7,7 @@ runs/
 fake_isbi/
 data/
 # model tải từ Colab về: không đẩy lên GitHub (file lớn)
-models/*.pt
-models/*.json
+#models/*.pt
+#models/*.json
 *.zip
 yolo11*.pt

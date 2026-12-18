@@ -70,18 +70,24 @@ async function initOnnx() {
     $("status").className = "status";
     $("status").textContent = "Đang tải model ONNX…";
     try {
+      const baseUri = document.baseURI || window.location.href;
+      const metaUrl = new URL(CFG.metaUrl, baseUri).href;
+      const ortUrl = new URL(CFG.ortUrl, baseUri).href;
+      const wasmPaths = new URL(CFG.wasmPaths, baseUri).href;
+      const modelUrl = new URL(CFG.modelUrl, baseUri).href;
+
       const [metaResp] = await Promise.all([
-        fetch(CFG.metaUrl).catch(() => null),
-        window.ort ? Promise.resolve() : loadScript(CFG.ortUrl),
+        fetch(metaUrl).catch(() => null),
+        window.ort ? Promise.resolve() : loadScript(ortUrl),
       ]);
       if (metaResp && metaResp.ok) {
         onnxMeta = await metaResp.json();
       }
       const ort = window.ort;
       if (!ort) throw new Error("Không khởi tạo được ONNX Runtime Web");
-      ort.env.wasm.wasmPaths = CFG.wasmPaths;
+      ort.env.wasm.wasmPaths = wasmPaths;
       ort.env.wasm.numThreads = 1;
-      ortSession = await ort.InferenceSession.create(CFG.modelUrl, {
+      ortSession = await ort.InferenceSession.create(modelUrl, {
         executionProviders: ["wasm"],
       });
       $("status").className = "status ok";

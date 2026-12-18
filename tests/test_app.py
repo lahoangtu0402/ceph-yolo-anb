@@ -69,3 +69,39 @@ def test_predict_on_synthetic_image():
     assert "warnings" in data and isinstance(data["warnings"], list)
     assert data["elapsed_ms"] >= 0
     assert data["model"]["path"] == MODEL_PATH.name
+
+
+def test_build_pages_bundle():
+    import json
+    import tempfile
+    from pathlib import Path
+
+    from tools.build_pages import build_site
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        dummy_onnx = tmp_dir / "dummy.onnx"
+        dummy_onnx.write_bytes(b"onnx-placeholder")
+        out_dir = tmp_dir / "_site"
+
+        build_site(
+            weights=MODEL_PATH,
+            meta_path=MODEL_PATH.with_name("model_meta.json"),
+            out_dir=out_dir,
+            onnx_src=dummy_onnx,
+        )
+
+        html = (out_dir / "index.html").read_text(encoding="utf-8")
+        assert '"/static/' not in html
+        assert "./style.css" in html
+        assert "./config.js" in html
+        assert "./app.js" in html
+        assert (out_dir / ".nojekyll").exists()
+        assert (out_dir / "model" / "best.onnx").read_bytes() == b"onnx-placeholder"
+
+        cfg_text = (out_dir / "config.js").read_text(encoding="utf-8")
+        assert cfg_text.startswith("window.CEPH_CONFIG = ")
+        cfg = json.loads(cfg_text.removeprefix("window.CEPH_CONFIG = ").rstrip(";\n"))
+        assert cfg["mode"] == "onnx"
+        assert cfg["modelUrl"] == "./model/best.onnx"
+        assert cfg["metaUrl"] == "./model/model_meta.json"

@@ -11,3 +11,4 @@ data/
 #models/*.json
 *.zip
 yolo11*.pt
+_site/

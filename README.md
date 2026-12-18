@@ -189,6 +189,22 @@ docker pull ghcr.io/lahoangtu0402/ceph-yolo-anb:latest
 docker run --rm -p 8000:8000 ghcr.io/lahoangtu0402/ceph-yolo-anb:latest
 ```
 
+### GitHub Pages (chạy thuần ONNX trên trình duyệt)
+
+Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) tự động export `models/best.pt` sang ONNX, đóng gói cùng `onnxruntime-web` và deploy lên GitHub Pages (không cần server backend):
+
+1. Trên GitHub repo, vào **Settings → Pages**, ở mục **Build and deployment → Source** chọn **GitHub Actions**.
+2. Push lên `main` (hoặc chạy tay workflow **Deploy GitHub Pages (ONNX)**).
+3. Nếu muốn tự đóng gói local để thử (cần `onnx` và `onnxruntime`):
+
+```bash
+pip install "onnx>=1.12,<2.0" onnxruntime
+python tools/build_pages.py --out _site
+python -m http.server 8080 -d _site
+```
+
+> Lưu ý: bản chạy thuần trình duyệt dùng giải mã ảnh của trình duyệt nên hỗ trợ tốt JPG, PNG, BMP, WebP; ảnh TIFF cần mở bằng server local (`uvicorn` / Docker).
+
 ## Lỗi thường gặp
 
 | Hiện tượng | Cách xử lý |

@@ -1,0 +1,16 @@
+.git/
+.github/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+notebooks/
+tests/
+tools/
+runs/
+fake_isbi/
+data/
+*.zip

@@ -165,8 +165,28 @@ Góc không phụ thuộc tỉ lệ ảnh nên phân loại không cần biết 
 
 ```bash
 pip install -r requirements-train.txt pytest
-python -m pytest tests -q                       # kiểm thử phần lõi
+python -m pytest tests -q                       # kiểm thử phần lõi và API
 python tools/make_fake_isbi.py --out fake_isbi  # dữ liệu giả để thử notebook / app
+```
+
+## Docker & GitHub Actions
+
+Build và chạy local bằng Docker:
+
+```bash
+docker build -t ceph-yolo-anb .
+docker run --rm -p 8000:8000 ceph-yolo-anb
+```
+
+Workflow [`.github/workflows/ci-build.yml`](.github/workflows/ci-build.yml) tự động chạy khi push / PR vào `main` (hoặc chạy tay qua `workflow_dispatch`):
+
+1. Chạy `pytest tests` và kiểm tra tạo/đọc dữ liệu giả bằng `tools/make_fake_isbi.py`.
+2. Build Docker image, chạy container smoke test kiểm tra `/api/health`.
+3. Khi push lên `main` (hoặc chạy tay), đẩy image lên GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/lahoangtu0402/ceph-yolo-anb:latest
+docker run --rm -p 8000:8000 ghcr.io/lahoangtu0402/ceph-yolo-anb:latest
 ```
 
 ## Lỗi thường gặp

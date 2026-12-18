@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceph YOLO · nhận diện S, N, A, B</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Nhận diện điểm mốc sọ và phân loại theo ANB</h1>
+    <p class="sub">YOLO tìm S, N, A, B trên phim sọ nghiêng · tính SNA, SNB, ANB · xếp Class I / II / III</p>
+  </div>
+  <div id="status" class="status">Đang kiểm tra model…</div>
+</header>
+
+<main>
+  <section class="left">
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="image/*,.bmp,.tif,.tiff" hidden>
+      <strong>Kéo thả ảnh vào đây</strong> hoặc bấm để chọn
+      <span>JPG, PNG, BMP, TIFF · phim sọ nghiêng, mặt quay sang phải</span>
+    </label>
+    <div id="stage" class="stage" hidden>
+      <canvas id="canvas"></canvas>
+      <div id="busy" class="busy" hidden>Đang nhận diện…</div>
+    </div>
+    <p class="hint" id="hint" hidden>Kéo các chấm màu để chỉnh tay; góc và phân loại tự cập nhật.</p>
+  </section>
+
+  <aside class="right">
+    <div class="card" id="classCard">
+      <div class="label">Phân loại xương</div>
+      <div id="classBadge" class="badge none">—</div>
+      <div id="classNote" class="note">Tải ảnh lên để bắt đầu.</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Góc (độ)</div>
+      <table class="angles">
+        <tr><th>SNA</th><td id="SNA">—</td><td class="norm">chuẩn 82 ± 2</td></tr>
+        <tr><th>SNB</th><td id="SNB">—</td><td class="norm">chuẩn 80 ± 2</td></tr>
+        <tr class="main"><th>ANB</th><td id="ANB">—</td><td class="norm">chuẩn 2 ± 2</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="label">Điểm mốc</div>
+      <table class="points" id="pointsTable"><tbody></tbody></table>
+    </div>
+
+    <div class="card warn" id="warnCard" hidden><ul id="warnings"></ul></div>
+
+    <div class="actions">
+      <button id="resetBtn" disabled>Khôi phục dự đoán</button>
+      <button id="pngBtn" disabled>Tải ảnh kết quả</button>
+      <button id="jsonBtn" disabled>Tải JSON</button>
+    </div>
+
+    <p class="meta" id="modelMeta"></p>
+    <p class="disclaimer">Công cụ nghiên cứu, học tập. Không dùng để chẩn đoán hay quyết định điều trị.</p>
+  </aside>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+runs/
+fake_isbi/
+data/
+# model tải từ Colab về: không đẩy lên GitHub (file lớn)
+models/*.pt
+models/*.json
+*.zip
+yolo11*.pt
